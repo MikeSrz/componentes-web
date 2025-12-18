@@ -1,0 +1,20 @@
+services:
+  dashboard:
+    build: ./src/Dashboard
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./src/Dashboard:/app
+      - /app/node_modules
+
+  phpdebugger:
+    build: ./phpDebugger
+    ports:
+      - "9999:80"
+    volumes:
+      - ./src:/var/www/html
+    environment:
+      # Configuración opcional para facilitar conexión de Xdebug
+      XDEBUG_CONFIG: "client_host=host.docker.internal client_port=9003"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
