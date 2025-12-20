@@ -1,35 +1,54 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
+import titulo from './components/titulo.vue'
 import TheWelcome from './components/TheWelcome.vue'
+import navegacion from './components/navegacion.vue'
+import logotipo from './components/icons/IconMikeSrz.vue'
 </script>
 
 <template>
-  <header>
-    <h1 id="titulo"> Mi componente </h1>
-  </header>
-
+  <div id = "portal">
+    <header>
+      <titulo/>
+      <navegacion/>
+    </header>
+      <logotipo class = "logo"/>
+  </div>
 </template>
 
 <style scoped>
-#titulo {
-  display:flex;
-  align-items: flex-start;
-  justify-content: center;
+#portal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 2rem;
+  width: 100%;
 }
 
 header {
+  display: flex;
+  flex-direction: column;
   line-height: 1.5;
+  text-align: left;
 }
 
 .logo {
   display: block;
-  margin: 0 auto 2rem;
+  width: 600px;
+  margin-bottom: 2rem;
 }
 
 @media (min-width: 1024px) {
+  #portal {
+    flex-direction: row; 
+    justify-content: space-between; 
+    align-items: center;
+    max-width: 1280px; 
+    margin: 0 auto;
+  }
   header {
     display: flex;
-    place-items: center;
+    place-items: start;
     padding-right: calc(var(--section-gap) / 2);
   }
 

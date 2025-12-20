@@ -27,7 +27,7 @@ services:
       - app-networks
 
   db:
-    image: mysql:latest
+    image: mysql:8.0
     restart: always
     environment:
       MYSQL_DATABASE: ${DB_DATABASE}
@@ -38,10 +38,10 @@ services:
       - db-data:/var/lib/mysql
       - ./db/database:/docker-entrypoint-initdb.d
     networks:
-      - app-networks 
+      - app-networks
 
-volumen:
-  -db-data:
+volumes:
+  db-data:
 networks:
   app-networks:
     driver: bridge

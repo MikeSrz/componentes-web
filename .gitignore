@@ -59,7 +59,6 @@ Thumbs.db
 
 # Archivos de entorno
 .env
-.env.*
 
 # Cache y logs
 /storage/*.key
