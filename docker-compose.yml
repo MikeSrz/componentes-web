@@ -6,15 +6,42 @@ services:
     volumes:
       - ./src/Dashboard:/app
       - /app/node_modules
+    networks:
+      - app-networks
 
-  phpdebugger:
-    build: ./phpDebugger
+  backend:
+    build: ./my-laravel-app
     ports:
-      - "9999:80"
+      - "9999:8000"
+    command: php artisan serve --host=0.0.0.0 --port=8000
     volumes:
-      - ./src:/var/www/html
+      - ./my-laravel-app:/var/www/html
     environment:
       # Configuración opcional para facilitar conexión de Xdebug
       XDEBUG_CONFIG: "client_host=host.docker.internal client_port=9003"
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    depends_on:
+      - db
+    networks:
+      - app-networks
+
+  db:
+    image: mysql:latest
+    restart: always
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./db/database:/docker-entrypoint-initdb.d
+    networks:
+      - app-networks 
+
+volumen:
+  -db-data:
+networks:
+  app-networks:
+    driver: bridge
