@@ -2,11 +2,6 @@ import { createRouter, createWebHistory } from 'vue-Router'
 
 const routes = [
     {
-        path: '/',
-        name: 'home',
-        component: () => import('../views/HomeView.vue')
-    },
-    {
         path: '/formulario',
         name: 'formulario',
         component: () => import("../views/FormularioView.vue") 
@@ -24,7 +19,7 @@ const routes = [
     {
         path: '/Imagenes',
         name: 'Imagenes',
-        component: () => import("../views/Imagenes.vue")
+        component: () => import("../views/ImagenesView.vue")
     }
 ]
 const router = createRouter({

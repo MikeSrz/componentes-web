@@ -1,6 +1,5 @@
 <script setup>
 import titulo from './components/titulo.vue'
-import TheWelcome from './components/TheWelcome.vue'
 import navegacion from './components/navegacion.vue'
 import logotipo from './components/icons/IconMikeSrz.vue'
 </script>
@@ -13,8 +12,10 @@ import logotipo from './components/icons/IconMikeSrz.vue'
     </header>
       <logotipo class = "logo"/>
   </div>
+  <main>
+    <router-view/>
+  </main>
   <footer>
-    
   </footer>
 
 </template>
