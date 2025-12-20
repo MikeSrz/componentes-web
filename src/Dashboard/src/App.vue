@@ -13,6 +13,10 @@ import logotipo from './components/icons/IconMikeSrz.vue'
     </header>
       <logotipo class = "logo"/>
   </div>
+  <footer>
+    
+  </footer>
+
 </template>
 
 <style scoped>
@@ -34,7 +38,7 @@ header {
 
 .logo {
   display: block;
-  width: 600px;
+  width: 500px;
   margin-bottom: 2rem;
 }
 

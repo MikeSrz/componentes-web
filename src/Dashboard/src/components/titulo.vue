@@ -1,5 +1,5 @@
 <script setup>
-    const titulo = "Mi Trabajo";
+    const titulo = "Web-Components";
     const autorNombre = "Michael";
     const autorApellido = "Suarez";
 </script>
@@ -8,7 +8,7 @@
     <div id = "introduccion">
         <h1>{{ titulo }}</h1>
         <h2>Una muestra de componentes web que puedo programar</h2>
-        <h3>Desarrollador: {{ autorNombre }} {{ autorApellido }}</h3>
+        <h3>Desarrollado por: {{ autorNombre }} {{ autorApellido }}</h3>
     </div>
 </template>
 
@@ -26,6 +26,9 @@
    }
    h2 {
     font-size: 1.6em;
+   }
+   h3 {
+    font-weight: 200;
    }
 </style>
 

@@ -1,31 +1,27 @@
-
 <script setup>
-    //Mi idea es hacer un banner que tenga rutas
     const direcciones = [
-        {nombre: "Formulario", ruta: "./ruta1"},
-        {nombre: "Imagenes", ruta: "./ruta2"},
-        {nombre: "Login", ruta: "./ruta3"},
-        {nombre: "Redes Sociales", ruta: "/ruta4"},
-        {nombre: "Tabla Paginada", ruta: "/ruta5"}
+        {nombre: "Formulario", ruta: "/formulario"},
+        {nombre: "Imagenes", ruta: "/imagenes"},
+        {nombre: "Login", ruta: "/login"},
+        {nombre: "Dashboards", ruta: "/dashboard"},
+        {nombre: "Contacto", ruta: "/redes"}
     ]
 </script>
 
 <template>
-    <ul id = "banner">
+    <ul>
         <li v-for="(item, index) in direcciones">
-            <a href="">{{ item.nombre }}</a>
+            <RouterLink :to="item.ruta">{{ item.nombre }}</RouterLink>
         </li>
     </ul>    
 </template>
 
 <style scoped>
-    #banner {
+    ul {
         display: flex;
         flex-direction: row;
         justify-content: space-around;
         align-items: center;
-    }
-    ul {
         list-style: none;
     }
     li {
@@ -38,9 +34,6 @@
         background-color: rgb(0, 71, 226); 
     }
 
-    a:hover{
-        color: black;
-    }
 </style>
 
 
