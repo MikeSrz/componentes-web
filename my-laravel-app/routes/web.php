@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\ClienteController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -9,4 +9,4 @@ Route::get('/', function () {
 
 
 
-Route::get("/get/clientes", "ClienteController@getClientes");
+Route::get("/get/clientes", [ClienteController::class, 'getClientes']);

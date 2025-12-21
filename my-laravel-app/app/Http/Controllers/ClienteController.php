@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\Controller;
-use Cliente;
+namespace App\Http\Controllers;
+
+use App\Models\Cliente;
 
 //INTERMEDIARIO ENTRE EL ROUTER WEB DE LARAVEL Y EL MODELO 
 class ClienteController extends Controller{

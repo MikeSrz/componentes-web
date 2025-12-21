@@ -1,15 +1,23 @@
 <script>
+    import axios from "axios"; 
     export default {   
+        data() {
+            return {
+                clientes: []
+            }
+        },
         methods:{
             getClientes() 
             {
                 axios
-                .get("localhost:8000/get/clientes")
-                .then( //<-- funcion asincrona que se sobrecarga con la response de la pagina
-                    function(res){ // res o la variable que quieras por aqui es la response 
-                        console.log(res); 
-                    }
-                );
+                .get("http://localhost:9999/get/clientes")
+                .then(response => {
+                    this.clientes = response.data;
+                    console.log(response); 
+                })
+                .catch(error => {
+                    console.log(error);
+                });
             }
         },
         mounted(){

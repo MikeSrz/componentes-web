@@ -23,11 +23,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && docker-php-ext-enable redis \
     && apt-get autoremove -y && apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-WORKDIR /var/www
+WORKDIR /var/www/html
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
-# Builds a dev-only layer on top of the production image
 FROM builder AS development
 
 # Use ARGs to define environment variables passed from the Docker build command or Docker Compose.
@@ -52,7 +51,6 @@ RUN if [ "${XDEBUG_ENABLED}" = "true" ]; then \
     echo "xdebug.start_with_request=yes" >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini ; \
 fi
 
-# Add ARGs for syncing permissions
 ARG UID=1000
 ARG GID=1000
 
@@ -66,15 +64,11 @@ RUN if getent group ${GID}; then \
       group_name=www; \
     fi
 
-# Dynamically update php-fpm to use the new user and group
 RUN sed -i "s/user = www-data/user = www/g" /usr/local/etc/php-fpm.d/www.conf && \
     sed -i "s/group = www-data/group = $group_name/g" /usr/local/etc/php-fpm.d/www.conf
 
+WORKDIR /var/www/html
 
-# Set the working directory
-WORKDIR /var/www
-
-# Switch back to the non-privileged user to run the application
 USER www
 
 EXPOSE 9000
