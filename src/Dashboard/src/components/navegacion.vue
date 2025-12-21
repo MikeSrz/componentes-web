@@ -1,20 +1,24 @@
-<script setup>
-    const direcciones = [
-        {nombre: "Home", ruta: "/Home"},
-        {nombre: "Formulario", ruta: "/Formulario"},
-        {nombre: "Imagenes", ruta: "/Imagenes"},
-        {nombre: "Login", ruta: "/Login"},
-        {nombre: "Dashboards", ruta: "/Dashboards"},
-        {nombre: "Contacto", ruta: "/Contacto"}
-    ]
+<script>
+   import router from '@/router';
+
+    export default {        
+        computed: {
+            rutas(){
+             return router.getRoutes()
+            }
+        }
+    }
+    
 </script>
 
 <template>
-    <ul>
-        <li v-for="(item, index) in direcciones">
-            <RouterLink :to="item.ruta">{{ item.nombre }}</RouterLink>
-        </li>
-    </ul>    
+    <div id="app">
+        <ul>
+            <li v-for="(item, index) in rutas">
+                <RouterLink :to="item.path">{{ item.name }}</RouterLink>
+            </li>
+        </ul>    
+    </div>
 </template>
 
 <style scoped>

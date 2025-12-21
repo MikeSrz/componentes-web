@@ -4,7 +4,3 @@
 <template>
     <IconMikeSrz/>
 </template>
-
-<style scoped>
-    
-</style>
