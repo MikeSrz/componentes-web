@@ -22,7 +22,7 @@
    h1  {
     font-size: 2.6em;
     font-weight: 700;
-    color: rgba(0, 65, 246, 0.72);
+    color: rgba(29, 116, 255, 0.72);
    }
    h2 {
     font-size: 1.6em;

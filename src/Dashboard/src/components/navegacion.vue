@@ -1,10 +1,11 @@
 <script setup>
     const direcciones = [
-        {nombre: "Formulario", ruta: "/formulario"},
-        {nombre: "Imagenes", ruta: "/imagenes"},
-        {nombre: "Login", ruta: "/login"},
-        {nombre: "Dashboards", ruta: "/dashboard"},
-        {nombre: "Contacto", ruta: "/redes"}
+        {nombre: "Home", ruta: "/Home"},
+        {nombre: "Formulario", ruta: "/Formulario"},
+        {nombre: "Imagenes", ruta: "/Imagenes"},
+        {nombre: "Login", ruta: "/Login"},
+        {nombre: "Dashboards", ruta: "/Dashboards"},
+        {nombre: "Contacto", ruta: "/Contacto"}
     ]
 </script>
 
@@ -31,7 +32,7 @@
     }
 
     li:hover{
-        background-color: rgb(0, 71, 226); 
+        background-color: rgb(0, 41, 131); 
     }
 
 </style>

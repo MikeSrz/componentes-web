@@ -1,10 +1,15 @@
-import { createRouter, createWebHistory } from 'vue-Router'
+import { createRouter, createWebHistory } from 'vue-router'
 
 const routes = [
     {
+        path: '/Home',
+        name: 'Home',
+        component: () => import("../views/HomeView.vue")
+    },
+    {
         path: '/formulario',
         name: 'formulario',
-        component: () => import("../views/FormularioView.vue") 
+        component: () => import("../views/FormularioView.vue")
     },
     {
         path: '/Dashboards',
@@ -20,11 +25,16 @@ const routes = [
         path: '/Imagenes',
         name: 'Imagenes',
         component: () => import("../views/ImagenesView.vue")
+    },
+    {
+        path: '/Login',
+        name: 'login',
+        component: () => import("../views/LoginView.vue")
     }
 ]
 const router = createRouter({
-        history: createWebHistory(import.meta.env.BASE_URL),
-        routes
+    history: createWebHistory(import.meta.env.BASE_URL),
+    routes
 })
 
-    export default router
+export default router
