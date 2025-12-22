@@ -35,6 +35,8 @@
 </script>
 
 <template>
-    <h1>Dashboards</h1>
-    <tabla :query="clientes"/>
+    <div>
+        <h1>Dashboards</h1>
+        <tabla :query="clientes"/>
+    </div>
 </template>
