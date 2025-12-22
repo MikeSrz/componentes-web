@@ -44,3 +44,10 @@ docker compose exec backend composer dump-autoload
 ```bash
 docker compose down
 ```
+
+## Comandos de Docker Útiles:
+```bash
+#Para ejecutar un comando dentro de un servicio en Docker Compose:
+$docker compose exec <servicio> <comando>
+```
+
