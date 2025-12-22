@@ -66,7 +66,7 @@ CREATE TABLE `clientes` (
 
 LOCK TABLES `clientes` WRITE;
 /*!40000 ALTER TABLE `clientes` DISABLE KEYS */;
-INSERT INTO `clientes` VALUES (1,'44332211F','Paco','Palmas',NULL,NULL,NULL),(2,'34332211F','Pepi','Tacones',NULL,NULL,NULL),(3,'45783211F','Loli','Castañuelas',NULL,NULL,NULL),(4,'5783251B','Lola','Faralai',NULL,NULL,NULL),(111,'11111111C','Maria','Bolinguinis',NULL,NULL,NULL),(777,'11111111B','mario','maranadonex',NULL,NULL,NULL),(888,'11111111A','Marcelo','Mariconez',NULL,NULL,NULL);
+INSERT INTO `clientes` VALUES (1,'44332211F','Paco','Palmas',NULL,NULL,NULL),(2,'34332211F','Pepi','Tacones',NULL,NULL,NULL),(3,'45783211F','Loli','Castañuelas',NULL,NULL,NULL),(4,'5783251B','Lola','Faralai',NULL,NULL,NULL),(111,'11111111C','Maria','Bolinguinis',NULL,NULL,NULL);
 /*!40000 ALTER TABLE `clientes` ENABLE KEYS */;
 UNLOCK TABLES;
 

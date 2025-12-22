@@ -22,16 +22,37 @@
 </script>
 <template>
     <div v-if="headers.length === 0">No hay datos para mostrar</div>
-    <table v-else border="1">
+    <table v-else id = "tabla">
         <thead>
-            <tr>
-                <th v-for="header in headers" :key="header">{{ header }}</th>
+            <tr id="header">
+                <th v-for="header in headers" :key="header" class="headers">{{ header }}</th>
             </tr>
         </thead>
         <tbody>
             <tr v-for="(item, index) in query" :key="index">
-                <td v-for="header in headers" :key="header">{{ item[header] }}</td>
+                <td v-for="header in headers" :key="header" class="fields">
+                    {{ (item[header]) == null ? "Null": item[header] }}
+                </td>
             </tr>
         </tbody>
     </table>
 </template>
+
+<style scoped>
+    #tabla {
+        padding: 0.2em;
+        border: 1px solid black;
+        border-radius: 3%;
+        background-color: black;
+    }
+    .headers {
+        padding: 0.2em;
+    }
+    .fields {
+        font-weight: 300;
+        color: white;
+        border: 1px solid black;
+        padding: 0.3em;
+        background: #1E90FF;
+    }
+</style>
