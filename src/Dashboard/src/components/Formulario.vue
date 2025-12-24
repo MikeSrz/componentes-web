@@ -1,7 +1,12 @@
 <script>
-    const campos = [
-        {nombre: "Nombre" }
-    ]
+   export default {
+    computed:
+        campos(){
+            const campos = ['nombre','dni', 'apellido', 'direccion','tlf', 'precio']
+            return campos
+        }
+   } 
+    
 </script>
 
 <template>

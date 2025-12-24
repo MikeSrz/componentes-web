@@ -12,6 +12,7 @@ services:
   backend:
     build: ./my-laravel-app
     ports:
+    #Host:donde corre el servicio
       - "9999:8000"
     command: php artisan serve --host=0.0.0.0 --port=8000
     volumes:
@@ -36,6 +37,7 @@ services:
     volumes:
       - db-data:/var/lib/mysql
       - ./db/database:/docker-entrypoint-initdb.d
+      #En el entrypoint de la db cargamos nuestra base de datos
     networks:
       - app-networks
 

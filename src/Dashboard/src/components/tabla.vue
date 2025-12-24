@@ -10,6 +10,7 @@
         computed: {
             headers() {
                 if (this.query && this.query.length > 0) {
+                    //Por que con hacerlo una vez nos basta.
                     return Object.keys(this.query[0]);
                 }
                 return [];
@@ -21,7 +22,7 @@
     }
 </script>
 <template>
-    <div v-if="headers.length === 0">No hay datos para mostrar</div>
+    <div v-if="headers.length === 0">Cargando...</div>
     <table v-else id = "tabla">
         <thead>
             <tr id="header">
@@ -41,18 +42,18 @@
 <style scoped>
     #tabla {
         padding: 0.2em;
-        border: 1px solid black;
-        border-radius: 3%;
-        background-color: black;
+        border-radius: 3% 3% 3% 3%;
+        background-color: rgb(15, 20, 109);
     }
     .headers {
+        color:aliceblue;
         padding: 0.2em;
     }
     .fields {
         font-weight: 300;
+        text-align: center;
         color: white;
-        border: 1px solid black;
-        padding: 0.3em;
+        padding: 0 0.5em;
         background: #1E90FF;
     }
 </style>

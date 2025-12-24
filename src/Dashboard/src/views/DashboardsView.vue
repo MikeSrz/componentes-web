@@ -15,12 +15,11 @@
         methods:{
             getClientes() 
             {
-                //Funcion Pública
                 axios
                 .get("http://localhost:9999/get/clientes")
                 .then(response => {
                     this.clientes = response.data;
-                    console.log(response); 
+                    console.log(response); //Está interesante para ver el contenido crudo de la llamada a bd
                 })
                 .catch(error => {
                     console.log(error);
@@ -28,7 +27,7 @@
             }
         },
         mounted(){
-            //Cuando Ya se ha ejecutado
+            //Llamamos a la funcion declarada en methods
             this.getClientes();
         }
     }
@@ -37,6 +36,6 @@
 <template>
     <div>
         <h1>Dashboards</h1>
-        <tabla :query="clientes"/>
+        <tabla :query="clientes"/> <!--Este clientes es el de data()-->
     </div>
 </template>
