@@ -19,7 +19,7 @@
                 .get("http://localhost:9999/get/clientes")
                 .then(response => {
                     this.clientes = response.data;
-                    console.log(response); //Está interesante para ver el contenido crudo de la llamada a bd
+                    console.log(response)
                 })
                 .catch(error => {
                     console.log(error);
@@ -35,7 +35,15 @@
 
 <template>
     <div>
-        <h1>Dashboards</h1>
+        <h1 class="titulo">Dashboards</h1>
         <tabla :query="clientes"/> <!--Este clientes es el de data()-->
     </div>
 </template>
+
+<style scoped>
+   .titulo {
+    display: flex;
+    justify-content: center;
+   } 
+
+</style>

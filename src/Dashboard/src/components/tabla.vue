@@ -22,7 +22,7 @@
     }
 </script>
 <template>
-    <div v-if="headers.length === 0">Cargando...</div>
+    <div v-if="headers.length === 0" class="error">Cargando...</div>
     <table v-else id = "tabla">
         <thead>
             <tr id="header">
@@ -55,5 +55,9 @@
         color: white;
         padding: 0 0.5em;
         background: #1E90FF;
+    }
+    .error {
+        display: flex;
+        justify-content: center;
     }
 </style>
